@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
 import { AuthCardComponent } from '../../components/auth-card/auth-card';
@@ -17,6 +17,7 @@ type LoginControlName = 'username' | 'password';
 export class LoginPageComponent {
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
 
   readonly loading = signal(false);
   readonly feedback = signal('');
@@ -40,9 +41,8 @@ export class LoginPageComponent {
     this.authService.login(this.form.getRawValue())
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
-        next: (response) => {
-          this.feedbackType.set('success');
-          this.feedback.set(response.message);
+        next: () => {
+          this.router.navigate(['/dashboard']);
         },
         error: (error: Error) => {
           this.feedbackType.set('error');
