@@ -1,0 +1,8 @@
+<section class="dashboard">
+  <div class="dashboard__header">
+    <span class="dashboard__badge">Dashboard</span>
+    @let user = currentUser();
+    <h2>Bienvenido, {{ user?.name ?? user?.username }}</h2>
+    <p>Has iniciado sesión correctamente en la plataforma.</p>
+  </div>
+</section>
