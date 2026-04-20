@@ -1,0 +1,26 @@
+<main class="app-shell">
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Angular feature modular</p>
+      <h1>{{ title() }}</h1>
+    </div>
+
+    <div class="app-header-actions">
+      <nav class="app-nav" aria-label="Navegación de autenticación">
+        <a routerLink="/auth/login" routerLinkActive="active">Login</a>
+        <a routerLink="/auth/register" routerLinkActive="active">Registro</a>
+      </nav>
+
+      @if (isAuthenticated()) {
+        <div class="session-box">
+          <span>Sesión: {{ currentUser()?.username }}</span>
+          <button type="button" class="logout-button" (click)="logout()">Salir</button>
+        </div>
+      }
+    </div>
+  </header>
+
+  <section class="app-content">
+    <router-outlet />
+  </section>
+</main>

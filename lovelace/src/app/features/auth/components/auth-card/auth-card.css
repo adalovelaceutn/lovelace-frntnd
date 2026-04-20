@@ -1,0 +1,47 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.auth-card {
+  width: min(100%, 920px);
+  padding: 2rem 2.25rem;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #dbe3ee;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.auth-card__header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.auth-card__badge {
+  display: inline-flex;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #334155;
+  background: #f1f5f9;
+  margin-bottom: 0.75rem;
+}
+
+.auth-card__header h1 {
+  margin: 0 0 0.4rem;
+  font-size: 1.7rem;
+  color: #0f172a;
+}
+
+.auth-card__header p {
+  margin: 0;
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .auth-card {
+    padding: 1.25rem;
+  }
+}

@@ -1,0 +1,145 @@
+<section class="register-page">
+  <header class="page-header">
+    <p class="page-kicker">Registro de usuarios</p>
+    <h1>Alta de usuario</h1>
+    <p class="page-description">
+      Completa los datos personales, de contacto y las credenciales de acceso.
+    </p>
+  </header>
+
+  <form class="register-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <section class="form-section">
+      <div class="section-heading">
+        <h2>Datos personales</h2>
+        <p>Información básica para identificar al usuario.</p>
+      </div>
+
+      <div class="fields-grid fields-grid--two">
+        <label class="field">
+          <span>Nombre</span>
+          <input type="text" formControlName="firstName" placeholder="Ada" />
+          @if (hasError('firstName', 'required')) {
+            <small class="error">El nombre es obligatorio.</small>
+          }
+          @if (hasError('firstName', 'minlength')) {
+            <small class="error">Debe tener al menos 2 caracteres.</small>
+          }
+        </label>
+
+        <label class="field">
+          <span>Apellido</span>
+          <input type="text" formControlName="lastName" placeholder="Lovelace" />
+          @if (hasError('lastName', 'required')) {
+            <small class="error">El apellido es obligatorio.</small>
+          }
+          @if (hasError('lastName', 'minlength')) {
+            <small class="error">Debe tener al menos 2 caracteres.</small>
+          }
+        </label>
+
+        <label class="field">
+          <span>DNI</span>
+          <input type="text" formControlName="dni" placeholder="30111222" />
+          @if (hasError('dni', 'required')) {
+            <small class="error">El DNI es obligatorio.</small>
+          }
+        </label>
+
+        <label class="field">
+          <span>Fecha de nacimiento</span>
+          <input type="date" formControlName="birthDate" />
+          @if (hasError('birthDate', 'required')) {
+            <small class="error">La fecha de nacimiento es obligatoria.</small>
+          }
+        </label>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <div class="section-heading">
+        <h2>Contacto</h2>
+        <p>Datos para comunicación y domicilio del usuario.</p>
+      </div>
+
+      <div class="fields-grid fields-grid--two">
+        <label class="field">
+          <span>Correo electrónico</span>
+          <input type="email" formControlName="email" placeholder="ada@correo.com" />
+          @if (hasError('email', 'required')) {
+            <small class="error">El correo es obligatorio.</small>
+          }
+          @if (hasError('email', 'email')) {
+            <small class="error">Ingresa un correo válido.</small>
+          }
+        </label>
+
+        <label class="field">
+          <span>Teléfono</span>
+          <input type="tel" formControlName="phone" placeholder="+54 11 5555 5555" />
+        </label>
+
+        <label class="field field--full">
+          <span>Domicilio</span>
+          <input type="text" formControlName="address" placeholder="Av. Siempre Viva 123" />
+        </label>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <div class="section-heading">
+        <h2>Credenciales de acceso</h2>
+        <p>Define el usuario y la contraseña que se usarán para ingresar.</p>
+      </div>
+
+      <div class="fields-grid fields-grid--two">
+        <label class="field">
+          <span>Usuario</span>
+          <input type="text" formControlName="username" placeholder="ada.lovelace" />
+          @if (hasError('username', 'required')) {
+            <small class="error">El usuario es obligatorio.</small>
+          }
+          @if (hasError('username', 'minlength')) {
+            <small class="error">Debe tener al menos 3 caracteres.</small>
+          }
+        </label>
+
+        <label class="field">
+          <span>Contraseña</span>
+          <input type="password" formControlName="password" placeholder="••••••••" />
+          @if (hasError('password', 'required')) {
+            <small class="error">La contraseña es obligatoria.</small>
+          }
+          @if (hasError('password', 'minlength')) {
+            <small class="error">Debe tener al menos 8 caracteres.</small>
+          }
+        </label>
+
+        <label class="field field--full">
+          <span>Confirmar contraseña</span>
+          <input type="password" formControlName="confirmPassword" placeholder="••••••••" />
+          @if (hasError('confirmPassword', 'required')) {
+            <small class="error">Confirma la contraseña.</small>
+          }
+          @if (passwordMismatch) {
+            <small class="error">Las contraseñas no coinciden.</small>
+          }
+        </label>
+      </div>
+    </section>
+
+    @if (feedback()) {
+      <p class="feedback" [class.success]="feedbackType() === 'success'" [class.error-state]="feedbackType() === 'error'">{{ feedback() }}</p>
+    }
+
+    <div class="actions">
+      <button class="submit-button" type="submit" [disabled]="loading()">
+        {{ loading() ? 'Creando cuenta...' : 'Registrar usuario' }}
+      </button>
+
+      <p class="switch-link">
+        ¿Ya tienes una cuenta?
+        <a routerLink="/auth/login">Iniciar sesión</a>
+      </p>
+    </div>
+  </form>
+</section>

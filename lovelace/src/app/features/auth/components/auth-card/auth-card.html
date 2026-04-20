@@ -1,0 +1,13 @@
+<section class="auth-card">
+  <div class="auth-card__header">
+    <span class="auth-card__badge">Feature Auth</span>
+    <h1>{{ title() }}</h1>
+    @if (subtitle()) {
+      <p>{{ subtitle() }}</p>
+    }
+  </div>
+
+  <div class="auth-card__content">
+    <ng-content></ng-content>
+  </div>
+</section>
