@@ -1,0 +1,1 @@
+export const LEARNING_CHAT_API_PATH = '/chat';

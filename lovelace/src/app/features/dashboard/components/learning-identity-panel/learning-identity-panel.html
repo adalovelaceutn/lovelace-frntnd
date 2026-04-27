@@ -1,0 +1,90 @@
+<div class="panel-content">
+  <h2 class="panel-title">🎯 Identidad de Aprendizaje</h2>
+  <p class="panel-subtitle">Tu perfil cognitivo según Kolb</p>
+
+  <!-- Estado: cargando -->
+  @if (loading()) {
+    <div class="state-center">
+      <span class="spinner" aria-label="Cargando perfil…"></span>
+      <p class="state-text">Cargando perfil…</p>
+    </div>
+  }
+
+  <!-- Estado: error -->
+  @if (!loading() && error()) {
+    <div class="state-center">
+      <p class="state-error">{{ error() }}</p>
+    </div>
+  }
+
+  <!-- Estado: perfil no construido -->
+  @if (!loading() && !error() && profile() && !profileBuilt()) {
+    <div class="state-center">
+      <p class="state-hint">Tu perfil de aprendizaje aún está en construcción. Continúa interactuando con Lovelace.</p>
+    </div>
+  }
+
+  <!-- Estado: datos disponibles -->
+  @if (!loading() && !error() && profile() && profileBuilt()) {
+    <!-- Radar SVG -->
+    <div class="radar-wrapper">
+      <svg viewBox="0 0 240 220" width="100%" aria-label="Gráfico radar Kolb" role="img">
+        <!-- Grid rings -->
+        @for (r of gridRings; track r) {
+          <circle [attr.cx]="cx" [attr.cy]="cy" [attr.r]="r"
+                  fill="none" stroke="#e2e8f0" stroke-width="1"/>
+        }
+
+        <!-- Axes -->
+        <line [attr.x1]="cx" [attr.y1]="cy" [attr.x2]="cx" [attr.y2]="cy - 75"
+              stroke="#cbd5e1" stroke-width="1"/>
+        <line [attr.x1]="cx" [attr.y1]="cy" [attr.x2]="cx + 75" [attr.y2]="cy"
+              stroke="#cbd5e1" stroke-width="1"/>
+        <line [attr.x1]="cx" [attr.y1]="cy" [attr.x2]="cx" [attr.y2]="cy + 75"
+              stroke="#cbd5e1" stroke-width="1"/>
+        <line [attr.x1]="cx" [attr.y1]="cy" [attr.x2]="cx - 75" [attr.y2]="cy"
+              stroke="#cbd5e1" stroke-width="1"/>
+
+        <!-- Data polygon -->
+        <polygon [attr.points]="radarPoints()"
+                 fill="rgba(107,191,181,0.25)"
+                 stroke="#6bbfb5"
+                 stroke-width="2"
+                 stroke-linejoin="round"/>
+
+        <!-- Data dots -->
+        @for (dot of radarDots(); track dot.label) {
+          <circle [attr.cx]="dot.x" [attr.cy]="dot.y" r="4"
+                  fill="#6bbfb5" stroke="#fff" stroke-width="1.5"/>
+        }
+
+        <!-- Axis labels -->
+        <text x="120" y="18" text-anchor="middle" class="radar-label">Activo</text>
+        <text x="206" y="113" text-anchor="start"  class="radar-label">Pragmático</text>
+        <text x="120" y="207" text-anchor="middle" class="radar-label">Reflexivo</text>
+        <text x="34"  y="113" text-anchor="end"    class="radar-label">Teórico</text>
+      </svg>
+    </div>
+
+    <!-- Preferencia principal -->
+    @if (preferencia()) {
+      <p class="preferencia-tag">Estilo predominante: <strong>{{ preferencia() }}</strong></p>
+    }
+
+    <!-- Valores numéricos -->
+    <div class="kolb-values">
+      @for (dot of radarDots(); track dot.label) {
+        <div class="kolb-value-item">
+          <span class="kolb-dot"></span>
+          <span class="kolb-label">{{ dot.label }}</span>
+          <span class="kolb-score">{{ dot.value | percent:'1.0-0' }}</span>
+        </div>
+      }
+    </div>
+
+    <!-- Evidencia textual -->
+    @if (evidenciaTexto()) {
+      <p class="evidencia-texto">{{ evidenciaTexto() }}</p>
+    }
+  }
+</div>

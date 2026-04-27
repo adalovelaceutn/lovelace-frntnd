@@ -1,0 +1,15 @@
+<header class="header">
+  <div class="header-brand">
+    <span class="header-logo">✦</span>
+    <span class="header-name">Lovelace</span>
+  </div>
+  <div class="header-actions">
+    <span class="header-user">{{ displayName() }}</span>
+    <button class="header-btn" aria-label="Perfil">
+      <span class="avatar">{{ avatarInitials() }}</span>
+    </button>
+    <button class="header-btn header-btn--logout" type="button" aria-label="Cerrar sesión" (click)="logout()">
+      <span class="logout-icon" aria-hidden="true">⏻</span>
+    </button>
+  </div>
+</header>

@@ -3,6 +3,7 @@ import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Va
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 
+import { RegisterPayload } from '../../models/auth.model';
 import { AuthService } from '../../services/auth.service';
 
 const passwordsMatchValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
@@ -67,8 +68,18 @@ export class RegisterPageComponent {
     this.feedback.set('');
 
     const { firstName, lastName, dni, birthDate, email, address, phone, username, password } = this.form.getRawValue();
-
-    this.authService.register({ firstName, lastName, dni, birthDate, email, address, phone, username, password })
+    const user: RegisterPayload = {
+      nombre: firstName,
+      apellido: lastName,
+      dni,
+      fecha_nacimiento: birthDate,
+      email,
+      domicilio: address,
+      telefono: phone,
+      user_name: username,
+      password,
+    };
+    this.authService.register(user)
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (response) => {

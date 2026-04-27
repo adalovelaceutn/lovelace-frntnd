@@ -1,0 +1,48 @@
+<section class="canvas-shell" aria-label="Canvas de trabajo">
+  <header class="canvas-shell__header">
+    <div>
+      <p class="canvas-shell__eyebrow">Canvas de apoyo</p>
+      <h2 class="canvas-shell__title">Espacio de renderizado multimodal</h2>
+      <p class="canvas-shell__subtitle">
+        Aqui vamos a desplegar explicaciones, esquemas, ejercicios guiados, tarjetas de contenido y artefactos visuales.
+      </p>
+    </div>
+
+    <div class="canvas-shell__modes" aria-label="Modos previstos">
+      <span class="canvas-shell__mode canvas-shell__mode--active">Vista</span>
+      <span class="canvas-shell__mode">Mapa</span>
+      <span class="canvas-shell__mode">Ejercicio</span>
+      <span class="canvas-shell__mode">Resumen</span>
+    </div>
+  </header>
+
+  <div class="canvas-shell__board">
+    <section class="canvas-shell__hero">
+      <span class="canvas-shell__badge">Preview</span>
+      <h3>Zona principal de contenido</h3>
+      <p>
+        Este bloque representa el area donde el agente va a renderizar la respuesta activa con el formato que corresponda.
+      </p>
+    </section>
+
+    <section class="canvas-shell__rail">
+      <article class="canvas-shell__artifact">
+        <span class="canvas-shell__artifact-type">Tarjeta</span>
+        <strong>Concepto clave</strong>
+        <p>Resumen breve del tema actual con foco en la siguiente accion recomendada.</p>
+      </article>
+
+      <article class="canvas-shell__artifact">
+        <span class="canvas-shell__artifact-type">Linea de tiempo</span>
+        <strong>Secuencia de trabajo</strong>
+        <p>Espacio reservado para pasos, hitos o checkpoints de la interaccion.</p>
+      </article>
+
+      <article class="canvas-shell__artifact canvas-shell__artifact--ghost">
+        <span class="canvas-shell__artifact-type">Proximo componente</span>
+        <strong>Render dinamico</strong>
+        <p>Este canvas quedara desacoplado para trabajar su logica y variantes en la siguiente iteracion.</p>
+      </article>
+    </section>
+  </div>
+</section>

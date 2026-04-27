@@ -1,0 +1,182 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.canvas-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1.25rem;
+  min-height: 100%;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(32, 178, 170, 0.16), transparent 24%),
+    radial-gradient(circle at bottom left, rgba(74, 127, 165, 0.16), transparent 30%),
+    linear-gradient(180deg, #f9fcff 0%, #eef4f8 100%);
+  border: 1px solid rgba(74, 127, 165, 0.12);
+}
+
+.canvas-shell__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.canvas-shell__eyebrow,
+.canvas-shell__artifact-type,
+.canvas-shell__badge,
+.canvas-shell__mode {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.canvas-shell__eyebrow,
+.canvas-shell__artifact-type {
+  margin: 0;
+  color: #4a7fa5;
+}
+
+.canvas-shell__title {
+  margin: 0.3rem 0 0;
+  font-size: clamp(1rem, 1.2vw, 1.3rem);
+  line-height: 1.1;
+  color: #17324a;
+}
+
+.canvas-shell__subtitle {
+  margin: 0.6rem 0 0;
+  max-width: 60ch;
+  color: #526377;
+  line-height: 1.6;
+}
+
+.canvas-shell__modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.canvas-shell__mode {
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #607287;
+}
+
+.canvas-shell__mode--active {
+  background: #163047;
+  color: #ffffff;
+}
+
+.canvas-shell__board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
+  gap: 1rem;
+  min-height: 0;
+}
+
+.canvas-shell__hero,
+.canvas-shell__artifact {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(74, 127, 165, 0.12);
+  border-radius: 22px;
+}
+
+.canvas-shell__hero {
+  min-height: clamp(18rem, 40vh, 26rem);
+  padding: 1.5rem;
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.96), rgba(239, 247, 250, 0.92)),
+    linear-gradient(180deg, #ffffff, #f6fafc);
+}
+
+.canvas-shell__badge {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.4rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(107, 191, 181, 0.18);
+  color: #1e5b54;
+}
+
+.canvas-shell__hero h3,
+.canvas-shell__artifact strong {
+  color: #163047;
+}
+
+.canvas-shell__hero h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.canvas-shell__hero p,
+.canvas-shell__artifact p {
+  margin: 0;
+  color: #526377;
+  line-height: 1.65;
+}
+
+.canvas-shell__rail {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.canvas-shell__artifact {
+  padding: 1rem 1.1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.canvas-shell__artifact--ghost {
+  border-style: dashed;
+  background: rgba(22, 48, 71, 0.04);
+}
+
+@media (max-width: 1100px) {
+  .canvas-shell__board {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .canvas-shell {
+    gap: 1rem;
+  }
+
+  .canvas-shell__header {
+    flex-direction: column;
+  }
+
+  .canvas-shell__modes {
+    justify-content: flex-start;
+  }
+
+  .canvas-shell__hero {
+    min-height: 18rem;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .canvas-shell {
+    padding: 0.9rem;
+    border-radius: 20px;
+  }
+
+  .canvas-shell__title {
+    font-size: 1.2rem;
+  }
+
+  .canvas-shell__artifact {
+    padding: 0.9rem;
+  }
+}

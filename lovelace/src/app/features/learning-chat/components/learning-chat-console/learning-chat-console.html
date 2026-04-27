@@ -1,0 +1,51 @@
+<div class="chat">
+
+  <header class="chat__header">
+    <div class="chat__avatar" aria-hidden="true">A</div>
+    <div class="chat__meta">
+      <span class="chat__name">Agente Lovelace</span>
+      <span class="chat__online">● activo</span>
+    </div>
+  </header>
+
+  <section class="chat__messages" aria-label="Conversacion con el agente" aria-live="polite">
+    <article
+      class="chat__msg"
+      *ngFor="let message of messages(); trackBy: trackByMessageId"
+      [class.chat__msg--a]="message.role === 'assistant'"
+      [class.chat__msg--u]="message.role === 'user'"
+    >
+      <p class="chat__msg-text">{{ message.text }}</p>
+    </article>
+
+    <div class="chat__typing" *ngIf="loading()" aria-label="El agente esta escribiendo">
+      <span></span><span></span><span></span>
+    </div>
+
+    <p class="chat__error" role="alert" *ngIf="feedback()">{{ feedback() }}</p>
+  </section>
+
+  <form class="chat__composer" [formGroup]="form" (ngSubmit)="sendPrompt()">
+    <textarea
+      id="chat-input"
+      class="chat__input"
+      formControlName="prompt"
+      rows="2"
+      placeholder="Escribi tu mensaje… (Enter para enviar)"
+      aria-label="Mensaje al agente"
+      (keydown.enter)="onEnter($event)"
+    ></textarea>
+    <button
+      class="chat__send"
+      type="submit"
+      aria-label="Enviar mensaje"
+      [disabled]="loading() || form.invalid"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="22" y1="2" x2="11" y2="13"/>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </form>
+
+</div>

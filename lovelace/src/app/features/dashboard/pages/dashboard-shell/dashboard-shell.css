@@ -1,0 +1,84 @@
+/* El dashboard-shell es el único punto donde se declara el layout
+   de toda la aplicación autenticada. Hereda la cadena de altura del
+   reset global (html → body → app-root → :host → .dashboard-shell)   */
+:host {
+  display: grid;
+  height: 100%;
+  font-family: var(--font-base);
+}
+
+.dashboard-shell {
+  display: grid;
+  grid-template-rows: var(--header-height) minmax(0, 1fr);
+  height: 100%;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.shell-body {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.shell-sidebar {
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.shell-main {
+  min-height: 0;
+  overflow-y: auto;
+  padding: clamp(0.9rem, 1.4vw, 1.5rem) clamp(0.9rem, 1.6vw, 1.75rem);
+}
+
+/* ---- 1600px+ (1920x1080 y superior) ---- */
+@media (min-width: 1600px) {
+  .shell-body {
+    grid-template-columns: var(--sidebar-wide) minmax(0, 1fr);
+  }
+}
+
+/* ---- Tablet apaisada / desktop pequeño ---- */
+@media (max-width: 900px) {
+  :host {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .dashboard-shell {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .shell-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: visible;
+  }
+
+  .shell-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .shell-main {
+    padding: 1rem 0.9rem 1.5rem;
+  }
+}
+
+/* ---- Móvil ---- */
+@media (max-width: 640px) {
+  :root {
+    --header-height: 56px;
+  }
+
+  .shell-main {
+    padding: 0.85rem 0.75rem 1.25rem;
+  }
+}

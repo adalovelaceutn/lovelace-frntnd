@@ -18,15 +18,15 @@ export interface LoginPayload {
 }
 
 export interface RegisterPayload {
-  firstName: string;
-  lastName: string;
-  dni: string;
-  birthDate: string;
-  email: string;
-  address: string;
-  phone: string;
-  username: string;
-  password: string;
+  "nombre": string,
+  "apellido": string,
+  "dni": string,
+  "fecha_nacimiento": string,
+  "email": string,
+  "domicilio": string,
+  "telefono": string,
+  "user_name": string,
+  "password": string
 }
 
 export interface AuthResponse {
@@ -39,13 +39,13 @@ export interface AuthResponse {
 }
 
 export interface LoginApiResponse {
-  authenticated: boolean;
-  usuario: string | null;
-  user_id: string | null;
-  message: string;
-  access_token: string | null;
-  token_type: string;
-  expires_in: number | null;
+  "authenticated": true,
+  "usuario": string,
+  "user_id": string,
+  "message": string,
+  "access_token": string,
+  "token_type": "bearer",
+  "expires_in": 0
 }
 
 export interface RegisterApiResponse {
@@ -59,8 +59,8 @@ export interface RegisterApiResponse {
   expires_in: number | null;
 }
 
-export interface MeApiResponse {
-  alumno_id: string;
+export interface StudentApiResponse {
+  student_id: number;
   user_id: string;
   user_name: string;
   nombre: string;

@@ -1,0 +1,13 @@
+<section class="workspace-grid">
+  <div class="workspace-grid__canvas" aria-label="Area de canvas">
+    <app-learning-chat-canvas />
+  </div>
+
+  <aside class="workspace-grid__chat" aria-label="Area de chat">
+    <app-learning-chat-console
+      [title]="'Consola de interaccion'"
+      [subtitle]="'Dialoga con el agente, enviale tu respuesta o pedile apoyo puntual mientras el canvas ocupa el area principal de trabajo.'"
+      [showContextCards]="false"
+    />
+  </aside>
+</section>

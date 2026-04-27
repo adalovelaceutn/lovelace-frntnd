@@ -1,0 +1,70 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(19rem, 26rem);
+  gap: clamp(0.75rem, 1.4vw, 1rem);
+  height: 100%;
+  min-height: 0;
+}
+
+.workspace-grid__chat,
+.workspace-grid__canvas {
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.workspace-grid__chat {
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(74, 127, 165, 0.08);
+}
+
+.workspace-grid__canvas {
+  min-width: 0;
+}
+
+@media (min-width: 1600px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(24rem, 28rem);
+    gap: 1.1rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .workspace-grid {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .workspace-hero {
+    padding: 1rem 0.95rem;
+    border-radius: 20px;
+  }
+
+  .workspace-hero__title {
+    font-size: 1.35rem;
+    line-height: 1.12;
+  }
+
+  .workspace-hero__subtitle {
+    line-height: 1.55;
+  }
+
+  .workspace-grid__chat {
+    border-radius: 18px;
+  }
+}

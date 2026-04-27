@@ -1,0 +1,66 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1.1fr;
+  gap: 1.25rem;
+  height: 100%;
+}
+
+.panel {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem;
+  min-height: 0;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.panel:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.panel--knowledge-map     { grid-column: 1; grid-row: 1; }
+.panel--learning-identity { grid-column: 2; grid-row: 1; }
+.panel--chat-console      { grid-column: 1; grid-row: 2; padding: 0; overflow: hidden; }
+.panel--academic-status   { grid-column: 2; grid-row: 2; }
+
+@media (min-width: 1600px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1.18fr) minmax(23rem, 0.82fr);
+    grid-template-rows: 1fr 1.15fr;
+    gap: 1.4rem;
+  }
+
+  .panel {
+    padding: 1.4rem;
+    border-radius: 20px;
+  }
+}
+
+/* El modo oscuro ya es manejado por los tokens en styles.css */
+
+@media (max-width: 900px) {
+  :host {
+    height: auto;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    height: auto;
+  }
+
+  .panel--knowledge-map,
+  .panel--learning-identity,
+  .panel--chat-console,
+  .panel--academic-status {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

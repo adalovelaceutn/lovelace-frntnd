@@ -1,0 +1,145 @@
+:host { display: block; height: 100%; }
+
+.panel-content { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.panel-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #6bbfb5;
+  margin: 0;
+}
+
+.panel-subtitle {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ── Loading / error states ── */
+.state-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0;
+}
+
+.state-text {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.state-error {
+  font-size: 0.8rem;
+  color: #f87171;
+  margin: 0;
+  text-align: center;
+}
+
+.state-hint {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+}
+
+.spinner {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #6bbfb5;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Radar chart ── */
+.radar-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.radar-wrapper svg {
+  max-width: 200px;
+  overflow: visible;
+}
+
+.radar-label {
+  font-size: 10px;
+  fill: #64748b;
+  font-family: inherit;
+}
+
+/* ── Value list ── */
+.kolb-values {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.kolb-value-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: #334155;
+}
+
+.kolb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6bbfb5;
+  flex-shrink: 0;
+}
+
+.kolb-label {
+  flex: 1;
+  color: #475569;
+}
+
+.kolb-score {
+  font-weight: 700;
+  color: #0f766e;
+  min-width: 1.5rem;
+  text-align: right;
+}
+
+/* ── Evidence text ── */
+.preferencia-tag {
+  font-size: 0.78rem;
+  color: #475569;
+  margin: 0;
+}
+
+.preferencia-tag strong {
+  color: #0f766e;
+  text-transform: capitalize;
+}
+
+.evidencia-texto {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+  border-left: 2px solid #99f6e4;
+  padding-left: 0.6rem;
+  font-style: italic;
+}
+
+/* ── Dark mode ── */
+@media (prefers-color-scheme: dark) {
+  .panel-title { color: #6bbfb5; }
+  .panel-subtitle, .state-text, .state-hint { color: #94a3b8; }
+  .kolb-value-item { color: #cbd5e1; }
+  .kolb-label { color: #94a3b8; }
+  .kolb-score { color: #34d399; }
+  .radar-label { fill: #94a3b8; }
+  .evidencia-texto { color: #94a3b8; border-color: #0f766e; }
+  .spinner { border-color: #334155; border-top-color: #6bbfb5; }
+}
+

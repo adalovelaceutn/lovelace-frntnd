@@ -1,5 +1,29 @@
 :host {
-  display: block;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100dvh;
+  padding: 1.75rem 2rem;
+  background: var(--color-bg, #f0f4f8);
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-primary, #4a7fa5);
+  font-weight: 700;
+  font-size: 1.1rem;
+  user-select: none;
+}
+
+.auth-brand__logo {
+  font-size: 1.3rem;
+}
+
+.auth-card-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .auth-form {

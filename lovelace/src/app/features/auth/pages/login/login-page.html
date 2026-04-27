@@ -1,7 +1,13 @@
-<app-auth-card
-  title="Iniciar sesión"
-  subtitle="Accede con tu usuario y contraseña para continuar en la plataforma."
->
+<div class="auth-brand">
+  <span class="auth-brand__logo">✦</span>
+  <span>Lovelace</span>
+</div>
+
+<div class="auth-card-wrapper">
+  <app-auth-card
+    title="Iniciar sesión"
+    subtitle="Accede con tu usuario y contraseña para continuar en la plataforma."
+  >
   <form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()">
     <label class="field">
       <span>Usuario</span>
@@ -43,4 +49,5 @@
       <a routerLink="/auth/register">Crear usuario</a>
     </p>
   </form>
-</app-auth-card>
+  </app-auth-card>
+</div>

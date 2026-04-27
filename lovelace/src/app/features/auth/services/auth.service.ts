@@ -1,14 +1,15 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { Observable, catchError, map, of, tap, throwError } from 'rxjs';
+import { Observable, catchError, map, of, switchMap, tap, throwError } from 'rxjs';
 
+import { environment } from '../../../../environments/environment';
 import {
   AuthResponse,
   AuthUser,
   LoginApiResponse,
   LoginPayload,
   LogoutApiResponse,
-  MeApiResponse,
+  StudentApiResponse,
   RegisterApiResponse,
   RegisterPayload,
   StoredAuthSession,
@@ -20,7 +21,7 @@ import {
 export class AuthService {
   private readonly http = inject(HttpClient);
 
-  private readonly apiBaseUrl = 'https://ubiquitous-guide-qv6w5wwpxq7f9j7v-8000.app.github.dev';
+  private readonly apiBaseUrl = environment.apiUrl;
   private readonly localStorageKey = 'lovelace.auth.local';
   private readonly sessionStorageKey = 'lovelace.auth.session';
   private readonly initialSession = this.restoreSession();
@@ -67,34 +68,39 @@ export class AuthService {
         } satisfies AuthResponse;
       }),
       tap((response) => this.persistSession(response, payload.rememberMe)),
+      switchMap((initial) =>
+        this.fetchCurrentUser().pipe(
+          catchError(() => of(initial)),
+        )
+      ),
       catchError((error) => this.handleError(error, 'No se pudo iniciar sesión.')),
     );
   }
 
   register(payload: RegisterPayload): Observable<AuthResponse> {
     return this.http.post<RegisterApiResponse>(`${this.apiBaseUrl}/register`, {
-      nombre: payload.firstName,
-      apellido: payload.lastName,
+      nombre: payload.nombre,
+      apellido: payload.apellido,
       dni: payload.dni,
-      fecha_nacimiento: payload.birthDate,
+      fecha_nacimiento: payload.fecha_nacimiento,
       email: payload.email,
-      domicilio: payload.address || null,
-      telefono: payload.phone || null,
-      user_name: payload.username.trim(),
+      domicilio: payload.domicilio || null,
+      telefono: payload.telefono || null,
+      user_name: payload.user_name.trim(),
       password: payload.password,
     }).pipe(
       map((response) => {
         const user: AuthUser = {
           id: response.user_id,
-          alumnoId: response.alumno_id,
+          alumnoId: String(response.alumno_id),
           username: response.user_name,
-          name: payload.firstName,
-          lastName: payload.lastName,
+          name: payload.nombre,
+          lastName: payload.apellido,
           email: payload.email,
           dni: payload.dni,
-          birthDate: payload.birthDate,
-          address: payload.address || null,
-          phone: payload.phone || null,
+          birthDate: payload.fecha_nacimiento,
+          address: payload.domicilio || null,
+          phone: payload.telefono || null,
         };
 
         return {
@@ -123,13 +129,13 @@ export class AuthService {
       return throwError(() => new Error('No hay una sesión activa.'));
     }
 
-    return this.http.get<MeApiResponse>(`${this.apiBaseUrl}/me`).pipe(
+    return this.http.get<StudentApiResponse>(`${this.apiBaseUrl}/student`).pipe(
       map((response) => ({
         success: true,
         message: 'Sesión recuperada correctamente.',
         user: {
           id: response.user_id,
-          alumnoId: response.alumno_id,
+          alumnoId: String(response.student_id),
           username: response.user_name,
           name: response.nombre,
           lastName: response.apellido,
@@ -141,7 +147,10 @@ export class AuthService {
         },
         accessToken: this.getAccessToken() ?? undefined,
       }) satisfies AuthResponse),
-      tap((response) => this.currentUserState.set(response.user)),
+      tap((response) => {
+        this.currentUserState.set(response.user);
+        this.updateStoredUser(response.user);
+      }),
       catchError((error) => this.handleError(error, 'No se pudo recuperar la sesión.')),
     );
   }
@@ -183,6 +192,15 @@ export class AuthService {
 
     this.currentUserState.set(response.user);
     this.accessTokenState.set(response.accessToken);
+  }
+
+  private updateStoredUser(user: AuthUser): void {
+    for (const key of [this.localStorageKey, this.sessionStorageKey]) {
+      const stored = this.readSession(key);
+      if (stored) {
+        this.writeSession(key, { ...stored, user });
+      }
+    }
   }
 
   private clearSession(): void {
